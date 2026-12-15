@@ -1,0 +1,10 @@
+{
+  "//": "Portable core: no Node.js globals or DOM types. Guarantees the library entry runs in browsers, Bun and Cloudflare Workers.",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": [],
+    "lib": ["ES2022"]
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/cli.ts"]
+}

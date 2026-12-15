@@ -1,0 +1,73 @@
+{
+  "name": "@appforge-solution/notam-kit",
+  "version": "0.1.0",
+  "description": "Zero-dependency TypeScript NOTAM parser, ICAO Q-code classifier, schedule evaluator and RFC 7946 GeoJSON builder for ICAO, US Domestic, FAA GeoJSON and AIXM 5.1 feeds.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "AppForge Solution Kft.",
+    "url": "https://appforge.hu"
+  },
+  "homepage": "https://github.com/Appforge-Solution/notam-kit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Appforge-Solution/notam-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Appforge-Solution/notam-kit/issues"
+  },
+  "keywords": [
+    "notam",
+    "aviation",
+    "icao",
+    "q-code",
+    "aixm",
+    "faa",
+    "geojson",
+    "uas",
+    "utm",
+    "drone",
+    "airspace",
+    "flight-planning"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "notam-kit": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "llms.txt",
+    "skills",
+    "SECURITY.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.core.json --noEmit",
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "pretest": "npm run build",
+    "test": "vitest run",
+    "prepack": "npm run build"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
