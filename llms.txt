@@ -1,0 +1,38 @@
+# @appforge-solution/notam-kit
+
+> Zero-dependency TypeScript NOTAM parser, ICAO Doc 8126 Q-code classifier, D) schedule evaluator, NOTAMR/NOTAMC chain resolver and RFC 7946 GeoJSON builder. Runs in Node 22+, Bun, browsers and Cloudflare Workers. Ships a CLI.
+
+- [Repository](https://github.com/Appforge-Solution/notam-kit)
+- [README: quickstart, API table, GeoJSON example](https://github.com/Appforge-Solution/notam-kit/blob/main/README.md)
+- [Public exports](https://github.com/Appforge-Solution/notam-kit/blob/main/src/index.ts)
+- [Agent skill](https://github.com/Appforge-Solution/notam-kit/blob/main/skills/notam-kit/SKILL.md)
+- [Synthetic fixtures](https://github.com/Appforge-Solution/notam-kit/blob/main/test/fixtures.ts)
+
+Install with `npm install @appforge-solution/notam-kit`. The package is ESM-only.
+Add the skill with `npx skills add Appforge-Solution/notam-kit`.
+
+## Core calls
+
+- `parseNotam(text)` → `Notam` (ICAO Annex 15 `(A1234/26 NOTAMN Q) ... A) B) C) D) E) F) G))` or US Domestic `!DEN 12/045 ...`). Problems become `warnings`. It throws `NotamParseError` only when there is no NOTAM structure.
+- `parseNotamFeed(text)` → `{ notams, errors }` for multi-NOTAM text with AFTN lines.
+- `parseFaaGeoJson(json)` and `parseAixmBasicMessage(xml)` → `{ notams, errors }`.
+- `decodeQCode("QMRLC")` → `{ subject: "Runway", condition: "Closed", category: "runway", severity: "critical" }`.
+- `new NotamStore().add(notams).query({ at, icao, minSeverity, categories, minFt, maxFt, corridor: { waypoints: [[lon, lat], ...], bufferNm } })`.
+- `resolveNotamSet(notams)` → `{ current, replaced, cancelled, cancellations, unresolved, collisions }`. Order does not matter. Keys are namespaced by the full 4-letter FIR (`KZNY:A1234/26`); distinct NOTAMs sharing a key are kept and listed in `collisions`.
+- `extractNotamGeometry(notam)` and `toGeoJSON(notam | notams)` → RFC 7946. Geometry comes from E) areas first, then the feed, then the Q) circle.
+
+## Conventions
+
+- Positions are `[lon, lat]` in WGS 84 degrees. Distances are nautical miles.
+- Times are ISO-8601 UTC strings. `end: null` with `permanent: true` means PERM. Validity is half-open: start ≤ at < end.
+- `Notam.lower` and `Notam.upper` hold normalized feet. Flight levels are ×100. `UNL` gives `feet: null` and `kind: "unlimited"`.
+- Q) radius `999` sets `qualifiers.firWide = true`. Such a NOTAM has no geometry unless E) contains coordinates.
+- Schedule evaluation returns `"active" | "inactive" | "unknown"`. Unknown covers `HOL`/`EXC HOL` without a `holidays` calendar, SR/SS without a location and unparsed tokens. Filters treat unknown as active unless told otherwise.
+- Corridor waypoints and feed coordinates must be within lon -180..180 / lat -90..90; invalid waypoints throw `RangeError`. Polygon holes are respected.
+- Severity is a screening aid only. This library is not an approved source of aeronautical information.
+
+## CLI
+
+`notam-kit parse|decode-qcode|geojson|filter [file] [--json] [--at <iso>] [--icao <code...>] [--severity <level>] [--route "lon,lat;lon,lat"] [--buffer-nm n]`
+
+Maintained by [AppForge Solution Kft.](https://appforge.hu).
