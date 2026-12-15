@@ -1,6 +1,14 @@
 # @appforge-solution/notam-kit
 
+[![CI](https://github.com/Appforge-Solution/notam-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/Appforge-Solution/notam-kit/actions/workflows/ci.yml)
+[![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-3178c6)](tsconfig.json)
+[![Node 22+ | Bun | Workers](https://img.shields.io/badge/runtime-Node%2022%2B%20%7C%20Bun%20%7C%20Workers-287a50)](package.json)
+[![Zero runtime dependencies](https://img.shields.io/badge/runtime%20deps-0-brightgreen)](package.json)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Zero-dependency TypeScript toolkit and CLI for NOTAMs. It parses ICAO Annex 15 and US Domestic NOTAMs, decodes ICAO Doc 8126 Q-codes, evaluates `D)` schedules, resolves `NOTAMR`/`NOTAMC` chains, reads FAA NOTAM API GeoJSON and AIXM 5.1 Event messages, and turns NOTAM coordinates into RFC 7946 GeoJSON.
+
+> **Not an approved source of aeronautical information.** notam-kit is for software analysis, visualization, simulation and decision support only. Always brief from official AIS/NOTAM services before flight; a parsed, filtered or "inactive" NOTAM here never replaces the official briefing.
 
 It is meant for flight-planning tools, UAS/UTM services, dispatch dashboards and airspace-compliance checks that need structured NOTAM data without native GIS bindings or an XML library.
 
@@ -205,6 +213,17 @@ notam-kit filter feed.txt --route "19.26,47.44;20.15,47.50" --buffer-nm 5 --min-
 - Free-text geometry extraction is heuristic. Check `geometrySource` and fall back to official charts when it matters.
 
 **This library is not an approved source of aeronautical information.** Always brief from official AIS/NOTAM services before flight.
+
+## Companion packages
+
+Other open-source aviation packages from AppForge:
+
+- [osm-runway-kit](https://github.com/Appforge-Solution/osm-runway-kit): runway centerlines, pavement outlines and displaced thresholds from OpenStreetMap, gap-filled from OurAirports or openAIP.
+- [aviation-weather-kit](https://github.com/Appforge-Solution/aviation-weather-kit): offline METAR/TAF decoding, runway wind components, density altitude and civil twilight, with provider failover.
+- [grib2-winds-ts](https://github.com/Appforge-Solution/grib2-winds-ts): GRIB2 decoding, NOAA GFS byte-range requests and winds aloft sampling with a wind-triangle solver.
+- [czib-route-guard](https://github.com/Appforge-Solution/czib-route-guard): screens a route against EASA Conflict Zone Information Bulletins and custom advisories.
+
+Need this built into a production system? See AppForge's [aviation software development](https://appforge.hu/en/aviation-software-development/).
 
 ## Development
 
